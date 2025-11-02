@@ -1,0 +1,335 @@
+/* ===== index.css - Hi Rank (completo) ===== */
+
+/* -------- Color palette / dark mode variables -------- */
+:root {
+  --bg: #f7f7fb;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #4f46e5;
+  --success: #059669;
+  --danger: #dc2626;
+  --highlight: #eef2ff;
+  --shadow: 0 6px 24px rgba(16,24,40,0.06);
+}
+
+html.dark {
+  --bg: #0b1020;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #1f2937;
+  --primary: #6366f1;
+  --success: #10b981;
+  --danger: #f87171;
+  --highlight: #1f2755;
+  --shadow: 0 6px 24px rgba(2,6,23,0.6);
+}
+
+/* Global reset / base */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans";
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.35;
+}
+
+/* Page / container */
+.page { min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: 28px 20px; }
+.container { width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 16px; padding-bottom: 36px; }
+
+/* Typography */
+.title { font-size: 24px; font-weight: 800; margin: 0 0 6px 0; line-height: 1.05; }
+.subtitle { font-size: 16px; font-weight: 700; margin: 0 0 8px 0; }
+.muted { color: var(--muted); font-size: 13px; }
+.center { text-align: center; }
+
+/* Card */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* Utilities */
+.space-y-3 > * + * { margin-top: 12px; }
+.label { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: inline-block; }
+
+/* Inputs */
+.input {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.input::placeholder { color: color-mix(in oklab, var(--muted) 60%, transparent); }
+.input:focus { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%); border-color: var(--primary); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s;
+  font-weight: 600;
+  font-size: 14px;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(0.98); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+.btn-danger  { background: var(--danger);  border-color: var(--danger);  color: #fff; }
+.btn-ghost   { background: transparent; border-color: transparent; color: var(--text); }
+.btn.sm { padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+
+/* Flex helpers */
+.flex { display: flex; align-items: center; }
+.flex-col-sm { display: flex; flex-direction: column; gap: 8px; }
+.gap-2 { gap: 8px; }
+.gap-8 { gap: 16px; }
+.between { display: flex; align-items: center; justify-content: space-between; }
+.nowrap { white-space: nowrap; }
+.mt-2 { margin-top: 8px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-4 { margin-bottom: 16px; }
+
+/* Grids */
+.grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.grid-5 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+@media (min-width: 680px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 2fr 1fr 1fr; }
+  .grid-5 { grid-template-columns: 2fr 1fr 1fr 1fr auto; align-items: end; gap: 12px; }
+  .flex-col-sm { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+
+/* Table */
+.table-wrap { width: 100%; overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; min-width: 640px;}
+.table th, .table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+  font-size: 14px;
+}
+.table thead th { font-weight: 700; font-size: 13px; color: var(--muted); background: color-mix(in oklab, var(--card), var(--border) 22%); position: sticky; top: 0; z-index: 2;}
+.table tbody tr:hover { background: color-mix(in oklab, var(--card), var(--border) 12%); }
+.top3 { background: var(--highlight); }
+
+/* Small helpers for table cells */
+.table .nowrap { white-space: nowrap; }
+
+/* Combobox (StoreSelect) */
+.combo { position: relative; width: 100%; }
+.combo-input-wrap { position: relative; }
+.combo-input { padding-right: 36px; }
+.combo-value {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); pointer-events: none; max-width: calc(100% - 48px);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.combo-caret {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: transparent; border: 0; color: var(--muted); cursor: pointer; font-size: 14px;
+}
+.combo-list {
+  position: absolute; z-index: 60; left: 0; right: 0; margin-top: 6px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  max-height: 260px; overflow: auto; box-shadow: 0 8px 28px rgba(2,6,23,0.12);
+}
+.combo-list.dark { background: color-mix(in oklab, var(--card), var(--border) 6%); }
+.combo-item { width: 100%; text-align: left; padding: 10px 12px; border: 0; background: transparent; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.combo-item:hover { background: color-mix(in oklab, var(--card), var(--border) 28%); }
+.combo-item.is-active { background: color-mix(in oklab, var(--card), var(--border) 45%); }
+.combo-title { font-weight: 600; font-size: 14px; }
+.combo-sub { font-size: 12px; color: var(--muted); }
+
+/* Switch */
+.switch { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.switch input { transform: scale(1.15); }
+
+/* Floating theme toggle */
+.floating-toggle {
+  position: fixed; right: 16px; bottom: 16px;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.12);
+  cursor: pointer; transition: transform .12s ease;
+  z-index: 120;
+}
+.floating-toggle:hover { transform: translateY(-4px); }
+
+/* Login page (component Login.jsx) */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  background: var(--bg);
+}
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.login-card h2 { margin: 0 0 12px 0; font-size: 20px; color: var(--text); text-align: center; }
+.login-card .form-group { margin-bottom: 12px; }
+.login-card .form-group label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+.login-card .form-group input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text); }
+.login-card .error { color: var(--danger); margin-bottom: 10px; text-align: center; }
+
+/* Small responsive tweaks */
+@media (max-width: 480px) {
+  .container { padding: 12px; }
+  .floating-toggle { right: 10px; bottom: 10px; width: 40px; height: 40px; }
+  .title { font-size: 20px; }
+  .grid-5 { grid-template-columns: 1fr; }
+  .table { font-size: 13px; }
+}
+
+/* Helpers for code blocks */
+code { background: color-mix(in oklab, var(--card), var(--border) 40%); padding: 2px 6px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Noto Mono", monospace; font-size: 13px; }
+
+/* Footer / small note */
+.muted.center { margin-top: 20px; color: var(--muted); font-size: 13px; }
+
+/* Ensure clickable elements have focus outline */
+button:focus, input:focus, select:focus { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%); border-color: var(--primary); }
+
+/* ===== Login page melhorada ===== */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  background: linear-gradient(135deg, #eef2ff, #f7f7fb); /* leve gradiente */
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 32px 28px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+}
+
+.login-card h2 {
+  margin: 0 0 24px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+}
+
+.login-form .form-group {
+  margin-bottom: 18px;
+}
+
+.login-form .form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.login-form .form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-form .form-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%);
+}
+
+.login-card .error {
+  color: var(--danger);
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.login-button {
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 12px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.login-button:hover {
+  background: color-mix(in srgb, var(--primary), #000 10%);
+  transform: translateY(-2px);
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Pequenos ajustes responsivos */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px 20px;
+  }
+
+  .login-card h2 {
+    font-size: 20px;
+  }
+
+  .login-button {
+    font-size: 15px;
+    padding: 10px 0;
+  }
+}
